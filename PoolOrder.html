@@ -1,0 +1,151 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>PoolOrder</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF7F2;--card:#fff;--ink:#1A1A1A;--mut:#6b6560;--line:#eadfd8;--o:#FF4D00;--l:#A3E635;--ch:#1A1A1A;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141210;--card:#211e1b;--ink:#f6f1ec;--mut:#a39a92;--line:#37312c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141210;--card:#211e1b;--ink:#f6f1ec;--mut:#a39a92;--line:#37312c;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.45 'Plus Jakarta Sans',system-ui,sans-serif}
+header{background:var(--ch);color:#fff;padding:14px 16px}
+.hi{max-width:960px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:25px;letter-spacing:-.03em}.logo b{color:var(--o)}.tag{font-size:12px;color:#bbb}
+nav{display:flex;gap:6px}nav a{color:#ddd;text-decoration:none;padding:8px 13px;border-radius:99px;font-weight:700;font-size:13px;transition:background .15s}nav a:hover{background:#333}nav a.on{background:var(--o);color:#fff}
+.wrap{max-width:960px;margin:0 auto;padding:16px 16px 130px}
+.card{background:var(--card);border-radius:20px;box-shadow:0 6px 24px rgba(26,26,26,.08);border:1px solid var(--line);overflow:hidden;margin-bottom:16px}
+.grid .card{margin:0}.pad{padding:16px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.ban{height:86px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:#fff;font-weight:800;font-size:18px}.ban span{font-size:46px}
+.btn{border:0;background:var(--o);color:#fff;font:800 14px 'Plus Jakarta Sans',system-ui,sans-serif;padding:12px 18px;border-radius:14px;cursor:pointer;transition:transform .12s,box-shadow .12s;text-decoration:none;display:inline-block;text-align:center}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(255,77,0,.35)}.btn.g{background:var(--ink);color:var(--bg)}.btn.w{background:#25D366;color:#06290f}.btn.o{background:transparent;color:var(--ink);border:2px solid var(--line)}.btn.b{width:100%}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--o);border-radius:9px;transition:width .3s}.bar.f i{background:var(--l)}
+.sv{background:var(--l);color:#1a2e05;font-weight:800;border-radius:99px;padding:3px 10px;font-size:12px;display:inline-block}
+.av{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:12px;font-weight:800;vertical-align:middle;margin-right:6px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.mut{color:var(--mut);font-size:13px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:11px 12px;width:100%}input:focus,select:focus,textarea:focus,.btn:focus-visible{outline:3px solid var(--o);outline-offset:1px}
+.h2{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:24px 0 12px}
+.vb{width:14px;height:14px;border:2px solid;display:inline-grid;place-items:center;border-radius:3px;margin-right:6px;vertical-align:-2px}.vb:after{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}.v{color:#16a34a}.n{color:#dc2626}
+.cart{position:fixed;left:0;right:0;bottom:0;background:var(--ch);color:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));z-index:5}
+.cart .in{max-width:960px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:11px;color:#bbb}.cart b{display:block;color:#fff;font-size:16px}.cart .sv{font-size:15px;padding:0 6px}
+table{width:100%;border-collapse:collapse}td,th{padding:8px 6px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}td:last-child,th:last-child{text-align:right}
+.qty{display:flex;align-items:center;gap:10px}.qty button{width:32px;height:32px;border-radius:10px;border:2px solid var(--o);background:transparent;color:var(--o);font-weight:800;cursor:pointer;transition:background .12s,color .12s}.qty button:hover{background:var(--o);color:#fff}
+.item{padding:12px 16px;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.msg{background:var(--bg);padding:8px 12px;border-radius:14px;margin-bottom:8px;font-size:14px}
+.big{font-size:44px;font-weight:800;letter-spacing:-.03em;color:var(--o)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--ch);color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;z-index:30;border:2px solid var(--l)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;align-items:center}.tools>*{flex:1 1 140px}.tools label{flex:0 0 auto;font-weight:700;display:flex;gap:6px;align-items:center}.tools label input{width:auto}
+canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:20}a{color:var(--o);font-weight:700}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="hi"><div><div class="logo">Pool<b>Order</b> 🛵</div><div class="tag">Order Together. Save Together.</div></div>
+<nav><a href="#home" data-n="home">Discover</a><a href="#create" data-n="create">New pool</a><a href="#savings" data-n="savings">Savings</a></nav></div></header>
+<main id="app" class="wrap"></main><canvas id="cf"></canvas>
+<script>
+/* ===== DATA (mock; swap for Supabase later) ===== */
+const R={b:{n:'Biryani House',r:4.3,free:499,fee:40,t:'35 min',min:149,e:'🍛',c:'#FF4D00,#b32d00'},m:{n:'Momos Point',r:4.5,free:399,fee:35,t:'25 min',min:99,e:'🥟',c:'#ff8a00,#e0561b'},d:{n:'Domino’s Koramangala',r:4.1,free:599,fee:50,t:'30 min',min:199,e:'🍕',c:'#2563eb,#1e3a8a'},c:{n:'Chai Point',r:4.6,free:299,fee:25,t:'20 min',min:79,e:'☕',c:'#a16207,#4a2f08'}};
+// [id, name, price, veg?, emoji]
+const M={
+b:[[1,'Chicken Biryani',180,0,'🍗'],[2,'Veg Biryani',140,1,'🥘'],[3,'Paneer 65',160,1,'🧀'],[4,'Chicken 65',190,0,'🍖'],[5,'Raita',40,1,'🥣'],[6,'Coke 500ml',50,1,'🥤'],[7,'Mutton Biryani',260,0,'🍛'],[8,'Gulab Jamun',60,1,'🍡']],
+m:[[1,'Veg Steam Momos',80,1,'🥟'],[2,'Chicken Steam Momos',100,0,'🥟'],[3,'Paneer Fried Momos',110,1,'🧀'],[4,'Chicken Fried Momos',120,0,'🍗'],[5,'Cheese Momos',140,1,'🧀'],[6,'Schezwan Chicken Momos',130,0,'🌶️'],[7,'Thukpa',120,0,'🍜'],[8,'Lemon Iced Tea',50,1,'🍋']],
+d:[[1,'Margherita',199,1,'🍕'],[2,'Peppy Paneer',333,1,'🍕'],[3,'Chicken Dominator',379,0,'🍕'],[4,'Garlic Bread',129,1,'🥖'],[5,'Choco Lava Cake',109,1,'🍫'],[6,'Pepsi 500ml',60,1,'🥤'],[7,'Veg Loaded',299,1,'🥦'],[8,'Chicken Sausage Pizza',259,0,'🌭']],
+c:[[1,'Masala Chai',40,1,'☕'],[2,'Ginger Chai',45,1,'🫚'],[3,'Filter Coffee',60,1,'☕'],[4,'Samosa (2 pcs)',50,1,'🥟'],[5,'Bun Maska',55,1,'🍞'],[6,'Veg Sandwich',120,1,'🥪'],[7,'Chicken Puff',70,0,'🥐'],[8,'Cold Coffee',130,1,'🧋']]};
+const now=Date.now();
+const S={me:'You',block:'Block C',q:'',veg:false,sort:'end',pre:'b',draft:'',saved:1240,paid:{},
+hist:[['24 Nov','Momos Point',35],['21 Nov','Biryani House',40],['18 Nov','Domino’s Koramangala',50],['15 Nov','Chai Point',25],['11 Nov','Biryani House',40]],
+board:[['Aarav',1860],['Priya',1520],['Rohan',1410],['Meera',1105],['Kabir',980]],
+pools:[
+{id:'p1',r:'b',by:'Aarav',blk:'Block C',max:8,lock:now+42*6e4,slot:'Tonight 8:00 PM',at:'8 PM',note:'Extra raita please',st:'open',m:{Aarav:{1:1,5:1},Kabir:{2:1,6:1},Sneha:{3:1},Dev:{6:1}},chat:[['Aarav','Order locks soon, add your stuff 🙏'],['Kabir','Bhai extra raita mat bhoolna']]},
+{id:'p2',r:'m',by:'Priya',blk:'Block B',max:6,lock:now+70*6e4,slot:'Tonight 9:00 PM',at:'9 PM',note:'Veg momos mostly',st:'open',m:{Priya:{1:1,3:1},Ananya:{8:1}},chat:[['Priya','Who wants Cheese Momos? 🧀']]},
+{id:'p3',r:'d',by:'Rohan',blk:'Block C',max:10,lock:now+130*6e4,slot:'Tonight 10:00 PM',at:'10 PM',note:'',st:'open',m:{Rohan:{2:1},Ishaan:{1:1,6:1},Meera:{4:1,5:1},Zoya:{6:1},Kiran:{},Tara:{}},chat:[['Rohan','Free delivery unlocked, lets go 🍕']]}]};
+/* ===== HELPERS ===== */
+const $=s=>document.querySelector(s),inr=n=>'₹'+Math.round(n).toLocaleString('en-IN'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pl=id=>S.pools.find(p=>p.id==id),it=(r,i)=>M[r].find(x=>x[0]==i);
+const mt=(p,n)=>Object.entries(p.m[n]||{}).reduce((s,[i,q])=>s+q*it(p.r,i)[2],0);   // one member's items total
+const tot=p=>Object.keys(p.m).reduce((s,n)=>s+mt(p,n),0), cnt=p=>Object.keys(p.m).length;
+const isFree=p=>tot(p)>=R[p.r].free, share=p=>isFree(p)?0:R[p.r].fee/cnt(p); // delivery split per member
+const left=p=>Math.max(0,R[p.r].free-tot(p)), saveOf=p=>R[p.r].fee-share(p); // vs ordering alone
+const allVeg=p=>Object.values(p.m).every(m=>Object.keys(m).every(i=>it(p.r,i)[3]));
+const av=n=>`<span class="av" style="background:hsl(${[...n].reduce((a,c)=>a+c.charCodeAt(0)*7,0)%360},65%,45%)">${esc(n[0])}</span>`;
+const tl=p=>{const m=Math.floor((p.lock-Date.now())/6e4);return m<=0?'Locking now':m>=60?`${Math.floor(m/60)} hr ${m%60} mins`:m+' mins'};
+const prog=p=>{const f=isFree(p);return `<div class="bar ${f?'f':''}"><i style="width:${Math.min(100,tot(p)/R[p.r].free*100)}%"></i></div>`};
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+/* ===== VIEWS ===== */
+function card(p){const r=R[p.r],mem=S.me in p.m,full=cnt(p)>=p.max;
+return `<div class="card"><div class="ban" style="background:linear-gradient(120deg,${r.c.split(',')[0]},${r.c.split(',')[1]})"><div>${r.n}<div class="mut" style="color:#fff9">${r.t} · ⭐ ${r.r}</div></div><span>${r.e}</span></div>
+<div class="pad"><div class="row"><div>${av(p.by)}<b>${esc(p.by)}</b> <span class="mut">${p.blk}</span></div><span class="sv" data-lock="${p.id}">⏱ ${tl(p)}</span></div>
+<div class="row" style="margin-top:10px"><span>🕗 ${p.slot}</span><span>👥 ${cnt(p)}/${p.max} joined</span></div>
+<div class="row" style="margin-top:6px"><b style="font-size:22px">${inr(tot(p))}</b><span class="mut">${isFree(p)?'<span class="sv">🎉 FREE delivery</span>':inr(left(p))+' left for FREE delivery'}</span></div>${prog(p)}
+<div class="row" style="margin-top:8px"><a class="btn o" href="#pool-${p.id}">View</a>${mem?`<a class="btn" href="#pool-${p.id}">Open pool</a>`:`<button class="btn" data-a="join" data-p="${p.id}" ${full?'disabled':''}>${full?'Pool full':'Join Pool'}</button>`}</div></div></div>`}
+function cards(){let l=S.pools.filter(p=>p.st=='open'&&p.blk==S.block&&R[p.r].n.toLowerCase().includes(S.q.toLowerCase())&&(!S.veg||allVeg(p)));
+l.sort((a,b)=>S.sort=='end'?a.lock-b.lock:S.sort=='mem'?cnt(b)-cnt(a):left(a)-left(b));
+return l.length?`<div class="grid">${l.map(card).join('')}</div>`:`<div class="card pad" style="text-align:center"><div style="font-size:42px">🏜️</div><b>No live pools in your block.</b><p class="mut">Be the first to create one!</p><a class="btn" href="#create">Create a pool</a></div>`}
+function vHome(){const bl=['Block A','Block B','Block C','Block D'];
+return `<div class="tools"><select id="blk" aria-label="Hostel block">${bl.map(b=>`<option ${b==S.block?'selected':''} value="${b}">${b} - Hostel, Bengaluru</option>`).join('')}</select><input id="q" placeholder="Search restaurants 🔍" value="${esc(S.q)}"></div>
+<div class="tools"><label><input type="checkbox" id="veg" ${S.veg?'checked':''}> Veg only</label><select id="sort" aria-label="Sort"><option value="end" ${S.sort=='end'?'selected':''}>Sort: Ending soon</option><option value="mem" ${S.sort=='mem'?'selected':''}>Sort: Most members</option><option value="free" ${S.sort=='free'?'selected':''}>Sort: Closest to free delivery</option></select></div>
+<div class="h2" style="margin-top:8px">Live Pools Near You</div><div id="list">${cards()}</div>
+<div class="h2">Popular Restaurants</div><div class="grid">${Object.entries(R).filter(([k,r])=>r.n.toLowerCase().includes(S.q.toLowerCase())).map(([k,r])=>`<div class="card pad"><div class="row"><span style="font-size:36px">${r.e}</span><span class="sv">⭐ ${r.r}</span></div><b>${r.n}</b><div class="mut">${r.t} · Min order ${inr(r.min)}<br>Delivery ${inr(r.fee)} · FREE above ${inr(r.free)}</div><button class="btn g b" style="margin-top:10px" data-a="pre" data-i="${k}">Start a pool here</button></div>`).join('')}</div>`}
+function vCreate(){const o=(a,f)=>a.map(f).join('');
+return `<div class="h2" style="margin-top:8px">Create a pool 🛵</div><div class="card pad"><div class="tools" style="display:grid;gap:12px">
+<label style="display:grid">Restaurant<select id="cr">${o(Object.entries(R),([k,r])=>`<option value="${k}" ${k==S.pre?'selected':''}>${r.n}</option>`)}</select></label>
+<label style="display:grid">Time slot<select id="cs"><option>Today 8 PM</option><option>Today 9 PM</option><option>Tomorrow 1 PM</option></select></label>
+<label style="display:grid">Hostel block<select id="cb">${o(['Block A','Block B','Block C','Block D'],b=>`<option ${b==S.block?'selected':''}>${b}</option>`)}</select></label>
+<label style="display:grid">Max members<select id="cm">${o([4,6,8,10],n=>`<option>${n}</option>`)}</select></label>
+<label style="display:grid">Note<input id="cn" placeholder="Only veg please" maxlength="80"></label>
+<button class="btn" data-a="create">Create pool &amp; get link</button></div></div>`}
+function vPool(id){const p=pl(id);if(!p)return `<div class="card pad">Pool not found. <a href="#home">Back to pools</a></div>`;
+const r=R[p.r],me=S.me,mem=me in p.m,t=tot(p),n=cnt(p),sh=share(p),mine=mt(p,me),mine_=mem?mine:0,creator=p.by==me;
+const url=location.href.split('#')[0]+'#pool-'+p.id,txt=`Hey! Join my PoolOrder pool for ${r.n} at ${p.at}. Delivery charge split hoga! ${url}`;
+const nm=m=>Object.entries(m).map(([i,q])=>q+'× '+it(p.r,i)[1]).join(', ')||'Browsing the menu…';
+const menu=M[p.r].filter(x=>!S.veg||x[3]).map(x=>{const q=(p.m[me]||{})[x[0]]||0;
+return `<div class="item row"><div><span class="${x[3]?'v':'n'}"><i class="vb"></i></span>${x[4]} <b>${x[1]}</b><div class="mut">${inr(x[2])}</div></div>${mem&&p.st=='open'?`<div class="qty"><button data-a="rem" data-p="${p.id}" data-i="${x[0]}" aria-label="Remove">−</button><b>${q}</b><button data-a="add" data-p="${p.id}" data-i="${x[0]}" aria-label="Add">+</button></div>`:`<span class="mut">Join to add</span>`}</div>`}).join('');
+return `<a href="#home">← All pools</a>
+<div class="card" style="margin-top:10px"><div class="ban" style="height:110px;background:linear-gradient(120deg,${r.c.split(',')[0]},${r.c.split(',')[1]})"><div style="font-size:24px">${r.n}<div class="mut" style="color:#fff9">by ${esc(p.by)} · ${p.blk} · ${p.slot}</div></div><span>${r.e}</span></div>
+<div class="pad"><div class="row"><b data-lock="${p.id}" class="sv" style="font-size:14px">⏱ Locks in ${tl(p)}</b><span>👥 ${n}/${p.max}</span></div>${p.note?`<p class="mut">📝 ${esc(p.note)}</p>`:''}
+<div style="margin-top:10px"><b>${inr(t)} / ${inr(r.free)}</b> — ${isFree(p)?'<b>FREE DELIVERY UNLOCKED! 🎉</b>':`Add ${inr(left(p))} more for FREE delivery`}</div>${prog(p)}</div></div>
+<div class="card pad"><b>Invite friends</b><div class="tools"><input readonly value="${url}" aria-label="Pool link"><button class="btn o" data-a="copy" data-t="${esc(url)}">Copy link</button><a class="btn w" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">Invite via WhatsApp</a></div></div>
+<div class="h2">Who’s in (${n})</div><div class="card">${Object.keys(p.m).map(m=>`<div class="item row"><div>${av(m)}<b>${esc(m)}</b>${m==p.by?' 👑':''}<div class="mut">${nm(p.m[m])}</div></div><b>${inr(mt(p,m))}</b></div>`).join('')}</div>
+<div class="row"><div class="h2">Menu</div><label><input type="checkbox" id="veg" ${S.veg?'checked':''} style="width:auto"> Veg only</label></div><div class="card">${menu}</div>
+<div class="h2">Delivery charge splitter</div><div class="card pad"><div class="mut">${isFree(p)?`Free delivery unlocked — saves everyone ${inr(r.fee)} 🎉`:`${inr(r.fee)} delivery ÷ ${n} member${n>1?'s':''} = <b>${inr(r.fee/n)}</b> each`}</div>
+<table><tr><th>Member</th><th>Items</th><th>Delivery</th></tr>${Object.keys(p.m).map(m=>`<tr><td>${esc(m)}</td><td>${inr(mt(p,m))}</td><td>${sh?inr(sh):'FREE'}</td></tr>`).join('')}</table></div>
+<div class="h2">Pool chat 💬</div><div class="card pad">${p.chat.map(c=>`<div class="msg"><b>${esc(c[0])}</b> ${esc(c[1])}</div>`).join('')}<div class="tools"><input id="ci" placeholder="Bhai extra raita mat bhoolna" value="${esc(S.draft)}" maxlength="140"><button class="btn g" data-a="chat" data-p="${p.id}" style="flex:0 0 auto">Send</button></div></div>
+<div class="tools">${!mem?`<button class="btn" data-a="join" data-p="${p.id}" ${n>=p.max?'disabled':''}>Join Pool</button>`:creator?`<button class="btn" data-a="lock" data-p="${p.id}" ${t?'':'disabled'}>Lock Pool &amp; Place Order</button><button class="btn o" data-a="leave" data-p="${p.id}">Cancel pool</button>`:`<button class="btn" disabled title="Only ${esc(p.by)} can lock">Only ${esc(p.by)} can lock</button><button class="btn o" data-a="leave" data-p="${p.id}">Leave Pool</button>`}</div>
+${mem?`<div class="cart"><div class="in"><div><b>${inr(mine_)}</b>Your items</div><div><b>${sh?inr(sh):'FREE'}</b>Delivery share</div><div><b><span class="sv">${inr(saveOf(p))}</span></b>You save</div><div><b>${inr(mine_+sh)}</b>To pay</div></div></div>`:''}`}
+function vSave(){const L=[...S.board,['You',S.saved]].sort((a,b)=>b[1]-a[1]).slice(0,5);
+return `<div class="card pad" style="margin-top:8px"><div class="mut">This month</div><div class="big">${inr(S.saved)}</div><div>You have saved ${inr(S.saved)} in delivery charges 🎉</div></div>
+<div class="h2">Past orders</div><div class="card">${S.hist.map(h=>`<div class="item row"><div><b>${h[1]}</b><div class="mut">${h[0]}</div></div><span class="sv">Saved ${inr(h[2])}</span></div>`).join('')}</div>
+<div class="h2">Top Savers in Block C 🏆</div><div class="card">${L.map((l,i)=>`<div class="item row" ${l[0]=='You'?'style="background:rgba(163,230,53,.25)"':''}><div><b>${i+1}.</b> ${av(l[0])}${l[0]}</div><b>${inr(l[1])}</b></div>`).join('')}</div>`}
+function vOk(id){const p=pl(id);if(!p)return vSave();const r=R[p.r],sh=share(p),mine=mt(p,S.me)+sh;
+return `<div class="card pad" style="text-align:center;margin-top:8px"><div style="font-size:48px">🎉</div><div class="h2" style="margin:4px 0">Order placed at ${r.n}!</div><span class="sv" style="font-size:16px">You saved ${inr(saveOf(p))} on delivery!</span></div>
+<div class="h2">Final split bill</div><div class="card pad"><table><tr><th>Member</th><th>Items</th><th>Delivery</th><th>Pay</th></tr>${Object.keys(p.m).map(m=>`<tr ${m==S.me?'style="font-weight:800"':''}><td>${esc(m)}</td><td>${inr(mt(p,m))}</td><td>${sh?inr(sh):'FREE'}</td><td>${inr(mt(p,m)+sh)}</td></tr>`).join('')}</table>
+<p class="mut">Total ${inr(tot(p)+(isFree(p)?0:r.fee))} · Delivery ${isFree(p)?'FREE':inr(r.fee)}</p>
+<button class="btn b" data-a="pay" data-p="${p.id}" ${S.paid[id]?'disabled':''}>${S.paid[id]?'Paid ✓':'Pay '+inr(mine)+' via UPI'}</button></div><a class="btn o" href="#home">Back to pools</a>`}
+/* ===== ROUTER ===== */
+function render(){const h=location.hash.slice(1)||'home';
+$('#app').innerHTML=h=='create'?vCreate():h=='savings'?vSave():h.startsWith('pool-')?vPool(h.slice(5)):h.startsWith('success-')?vOk(h.slice(8)):vHome();
+document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.n==(h=='create'||h=='savings'?h:'home')))}
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+/* ===== ACTIONS ===== */
+const ACT={
+join:p=>{if(cnt(p)>=p.max)return toast('Pool is full');p.m[S.me]=p.m[S.me]||{};toast('You joined the pool 🎉');location.hash='pool-'+p.id;render()},
+add:(p,i)=>{const m=p.m[S.me];m[i]=(m[i]||0)+1;render()},
+rem:(p,i)=>{const m=p.m[S.me];if(m[i]>1)m[i]--;else delete m[i];render()},
+leave:p=>{if(p.by==S.me){S.pools=S.pools.filter(x=>x!=p);toast('Pool cancelled')}else{delete p.m[S.me];toast('You left the pool')}location.hash='home';render()},
+lock:p=>{p.st='locked';S.hist.unshift([new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short'}),R[p.r].n,Math.round(saveOf(p))]);S.saved+=Math.round(saveOf(p));location.hash='success-'+p.id;confetti()},
+copy:(p,i,b)=>{try{navigator.clipboard.writeText(b.dataset.t).then(()=>toast('Link copied ✓'),()=>toast('Copy the link manually'))}catch(e){toast('Copy the link manually')}},
+chat:p=>{const v=$('#ci').value.trim();if(!v)return;p.chat.push([S.me,v]);S.draft='';render()},
+pay:p=>{S.paid[p.id]=1;confetti();toast('Payment successful ✓');render()},
+pre:(p,i)=>{S.pre=i;location.hash='create'},
+create:()=>{const k=$('#cr').value,s=$('#cs').value,d=new Date();let lock;
+if(s=='Tomorrow 1 PM'){d.setDate(d.getDate()+1);d.setHours(13,0,0,0);lock=+d}else{d.setHours(s=='Today 8 PM'?20:21,0,0,0);lock=d>Date.now()?+d:Date.now()+45*6e4}
+const p={id:'u'+Date.now(),r:k,by:S.me,blk:$('#cb').value,max:+$('#cm').value,lock,slot:s,at:s.replace(/^\w+ /,''),note:$('#cn').value.trim(),st:'open',m:{[S.me]:{}},chat:[[S.me,'Pool is open, add your items 🍽️']]};
+S.pools.unshift(p);S.block=p.blk;toast('Pool created! Share the link 👇');location.hash='pool-'+p.id;render()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const f=ACT[b.dataset.a];f&&f(pl(b.dataset.p),b.dataset.i,b)});
+document.addEventListener('change',e=>{const t=e.target;if(t.id=='blk'){S.block=t.value;$('#list').innerHTML=cards()}if(t.id=='sort'){S.sort=t.value;$('#list').innerHTML=cards()}if(t.id=='veg'){S.veg=t.checked;render()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id=='q'){S.q=t.value;$('#list').innerHTML=cards()}if(t.id=='ci')S.draft=t.value});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='ci'){const b=document.querySelector('[data-a=chat]');b&&b.click()}});
+setInterval(()=>document.querySelectorAll('[data-lock]').forEach(s=>{const p=pl(s.dataset.lock);if(p)s.textContent=(s.tagName=='B'?'⏱ Locks in ':'⏱ ')+tl(p)}),20000);
+/* ===== CONFETTI ===== */
+function confetti(){const c=$('#cf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const cols=['#FF4D00','#A3E635','#fff','#ffb199'],ps=Array.from({length:140},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height/2,vx:Math.random()*4-2,vy:2+Math.random()*4,s:5+Math.random()*6,c:cols[Math.random()*4|0]}));let f=0;
+(function t(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;x.fillStyle=p.c;x.fillRect(p.x,p.y,p.s,p.s*.6)});if(++f<200)requestAnimationFrame(t);else x.clearRect(0,0,c.width,c.height)})()}
+render();
+</script></body></html>
